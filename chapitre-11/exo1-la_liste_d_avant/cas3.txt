@@ -1,0 +1,11 @@
+AVANT 3
+a
+b
+c
+CORRIGE 2
+a
+z
+APRES 3
+c
+b
+a

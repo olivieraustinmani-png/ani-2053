@@ -1,0 +1,8 @@
+Kernel/Runtime/NKWindow/src/NKWindow/Platform/Noop/NkNoopWindow.cpp:281 NkWindow::BeginDragMove JUSTIFIEE COMMENTEE
+Kernel/Runtime/NKWindow/src/NKWindow/Platform/Android/NkAndroidWindow.cpp:1087 NkWindow::BeginDragMove SUSPECTE MUETTE
+Kernel/System/NKNetwork/src/NKNetwork/Replication/NkNetWorld.cpp:117 NkNetSystem::OnBeforeSnapshot JUSTIFIEE COMMENTEE
+Applications/Nogee/src/Nogee/Layers/UILayer.cpp:117 UILayer::OnRender JUSTIFIEE COMMENTEE
+Applications/Nogee/src/Nogee/Layers/EditorLayer.cpp:51 EditorLayer::OnFixedUpdate JUSTIFIEE MUETTE
+
+La plus suspecte : NkWindow::BeginDragMove dans NkAndroidWindow — l'en-tête Core/NkWindow.h promet à cet endroit un vrai hand-off natif de la fenêtre vers le serveur de fenêtres Android (le déplacement de fenêtre par la barre de titre), pas un bouchon ; une méthode vide y compile, tourne, et ne déplace rien, sans un mot.
+Ce que j'ai lu pour trancher : Kernel/Runtime/NKWindow/src/NKWindow/Core/NkWindow.h (ligne 143 : la promesse de hand-off natif et la note « no-op allowed when not implemented or not supported »), puis le corps vide de NkAndroidWindow.cpp:1087-1088 à côté de ses voisins remplis (IsMinimized renvoie false avec un commentaire, Restore est vide lui aussi), et par contraste Noop/NkNoopWindow.cpp:281 où le nom de la classe annonce déjà qu'on est un bouchon de plateforme sans objet. J'ai aussi lu NkNetWorld.cpp:113-120 (les hooks de snapshot sont vides mais un commentaire explique qu'ils existent pour la compatibilité du pipeline) et Nogee UILayer.cpp:112-124 (OnRender délègue, les méthodes de couche par défaut sont no-op par conception du framework).

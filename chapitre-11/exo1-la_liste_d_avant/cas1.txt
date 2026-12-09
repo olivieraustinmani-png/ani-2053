@@ -1,0 +1,10 @@
+AVANT 4
+glisser-deposer-lent
+pas-d-annulation
+texte-reglages-faux
+zoom-saccade
+CORRIGE 1
+zoom-saccade
+APRES 2
+pas-d-annulation
+tests-absents

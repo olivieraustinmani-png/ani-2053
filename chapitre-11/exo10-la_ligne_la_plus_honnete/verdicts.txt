@@ -1,0 +1,10 @@
+﻿MAINTENANT texte-reglages-faux OBSERVEE
+DECOUPER tests-des-regles-pures MESUREE
+DECOUPER sauvegarde-auto OBSERVEE
+DECOUPER annulation-une-seule OBSERVEE
+EN_PASSANT zoom-molette OBSERVEE
+EN_PASSANT aligner-sur-grille OBSERVEE
+EN_PASSANT retrouver-image OBSERVEE
+ON_NE_LE_FAIT_PAS editeur-de-shaders SUPPOSEE
+HORS_LISTE tout-refaire reecriture
+VERDICT HONNETE

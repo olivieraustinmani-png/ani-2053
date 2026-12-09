@@ -1,0 +1,10 @@
+9
+annulation-une-seule 5 4 OBSERVEE MANQUE
+sauvegarde-auto 5 3 OBSERVEE MANQUE
+texte-reglages-faux 3 1 OBSERVEE MANQUE
+zoom-molette 2 1 OBSERVEE MANQUE
+retrouver-image 1 2 OBSERVEE MANQUE
+tests-des-regles-pures 1 4 MESUREE SOCLE sauvegarde-auto
+aligner-sur-grille 2 1 OBSERVEE MANQUE
+editeur-de-shaders 1 5 SUPPOSEE MANQUE
+tout-refaire 4 5 SUPPOSEE REECRITURE

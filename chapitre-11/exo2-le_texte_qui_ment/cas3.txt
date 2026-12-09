@@ -1,0 +1,9 @@
+4
+a AJOUTE 1 f
+b RETIRE 1 f
+c AJOUTE 1 f
+d RETIRE 1 f
+3
+a DISPONIBLE f
+b A_VENIR f
+a A_VENIR f

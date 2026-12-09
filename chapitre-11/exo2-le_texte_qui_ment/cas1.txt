@@ -1,0 +1,10 @@
+4
+a1f AJOUTE 1 crayon
+b2e AJOUTE 1 miroirs
+c3d AJOUTE 2 embarquees recents
+d4c RETIRE 1 miroirs
+4
+b2e A_VENIR embarquees
+b2e A_VENIR recents
+b2e A_VENIR sauvegarde
+a1f DISPONIBLE miroirs

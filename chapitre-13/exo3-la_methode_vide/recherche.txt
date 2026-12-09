@@ -1,0 +1,5 @@
+commit : 987304dae
+La commande : git grep -l "override" -- "*.h" "*.hpp" "*.cpp" | ForEach-Object { [regex]::Matches((Get-Content -Raw $_), "override(?!_)\w*[^\r\n;{}]*\r?\n?[ \t]*\{[ \t]*\}").Count } | Measure-Object -Sum   (recherche multi-lignes : une accolade fermante sur la ligne suivante est prise en compte ; les hits C# dans les commentaires, les « = {} » et Externals sont écartés)
+Le nombre trouvé : 11
+
+Note : la recherche par git grep -E "override\s*\{\s*\}" seule en rate la plupart, car le dépôt place souvent l'accolade sur la ligne suivante. Le compte de 11 inclut 4 faux positifs écartés à la main (blocs C# dans des commentaires de NkScriptCSharp.h, et des champs « = {} ») : le nombre de vraies redéfinitions vides visitées est 7, dont 5 retenues ci-dessous.

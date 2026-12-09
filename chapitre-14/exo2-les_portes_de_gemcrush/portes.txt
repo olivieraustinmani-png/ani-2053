@@ -1,0 +1,14 @@
+commit : 987304dae
+Minutes : 20
+
+Le fichier de projet : GemCrush.jenga annonce un jeu de plateau « style Candy Crush » construit sur Nkentseu, compilé en UNE commande (`files(["src/**.cpp"])`) pour PC (Windows/Linux/macOS), mobile (Android/iOS/HarmonyOS) et Web, avec un backend Vulkan activé seulement là où il est câblé. Il ne déclare aucun asset embarqué (pas d'appicon, pas de Resources) : j'en déduis que le jeu se fabrique tout en code.
+
+Le main : src/main.cpp (1099 lignes) est le seul point d'entrée ; son en-tête dit exactement ce qu'il fait — monte fenêtre/rendu NKGui/audio, tient la machine à états des écrans, les règles de niveau (coups, chrono, objectifs) et le routage des entrées — et renvoie l'art, la mise en page, les écrans et les règles du plateau à leurs fichiers. Il porte aussi un mode `--selftest` « banc du geste, sans fenêtre » : la partie testable vit donc dans le main.
+
+Les en-têtes : la couche logique (NkGem, NkGemBoard, NkMatchFinder, NkGemLevels) n'inclut que NKCore, NKMath, NKContainers et NKGuiDrawList, tandis que la couche Ui (NkGemArt, NkGemHud, NkGemScreens, NkGemTheme) ajoute NkGuiDrawList, NkGuiFont, NkSafeArea et NKAudio. Chaque en-tête dit ce que la classe NE fait PAS (NkGem ne dessine plus, ne connaît pas NkEvent ; NkMatchFinder est « pure logique ») : le découpage logique/apparence est déjà lisible avant d'ouvrir un corps.
+
+Les tests : il n'y a pas de dossier de tests ; le banc est `GemCrush.exe --selftest`, dans main.cpp (RunSelfTest, 8 cas : gestes, carte, niveaux déterministes, étoiles, ressource gelée à la victoire), sans fenêtre ni GPU, avec un verdict VERT/ECHEC.
+
+Le rapport règles/glue : 2469 / 3763
+Ce que je sais : GemCrush est un jeu complet (menu, carte d'aventure, partie) dont la LOGIQUE de plateau (NkGem, NkGemBoard, NkMatchFinder, NkGemLevels) est séparée de l'apparence (Ui : art, HUD, écrans, thème, audio synthétisé) ; le rapport règles/glue est environ 1:1,5 ; le geste, la carte et le calcul des étoiles sont vérifiés automatiquement sans fenêtre ; aucun asset n'est embarqué, tout est synthétisé et généré en code.
+Ce que j'ignore encore : comment NkGemBoard résout exactement un alignement en chaîne (rafle maximale, enveloppées en L/T) sans lire NkGemBoard.cpp ; si NkGemLevels stocke vraiment la progression sauvegardée sur disque et sous quel format ; si le mode Web/Emscripten se construit effectivement (je n'ai lu que la déclaration du fichier de projet) ; et comment NkGemBoard dépend de NkEvent alors que son nom de dossier (sous src/Gemcrush) ne l'annonce pas — il faudra lire ses #include pour trancher.

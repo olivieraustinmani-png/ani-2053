@@ -1,19 +1,19 @@
+﻿Membre : NkRefItem::sourcePath
+Écrit dans : Applications/NkRef/src/NkRef/NkRefBoard.h:71
+Lu par : personne
+Verdict : défaut
+Preuve : le champ est posé à l'ajout de chaque image (AddItem, ligne 71) pour garder le chemin du fichier source, mais aucune ligne du NkRef ne le relit — ni le rendu, ni le panneau, ni la sérialisation .nkref. Résultat : l'utilisateur perd le chemin de l'image (impossible de la retrouver sur le disque, impossible de réafficher son nom, et le fichier .nkref ne peut pas référencer la source). Case « déclaré et mort » : le champ existe, on l'écrit, il ne sert à rien.
+
 Membre : NkRefItem::id
 Écrit dans : Applications/NkRef/src/NkRef/NkRefBoard.h:67
-Lu par : personne (le retour d'AddItem, ligne 73, n'est affecté à aucune variable ; appels ignorés à main.cpp:624 et 666)
+Lu par : personne (le retour de AddItem est ignoré à main.cpp:623 et main.cpp:666)
 Verdict : inutile
-Preuve : l'identifiant est un compteur jamais consommé : aucune sélection, aucune recherche et aucune sauvegarde ne le relit. Le retirer ne change rien pour l'utilisateur.
+Preuve : id est renvoyé par AddItem (Board.h:73) mais les deux appels de main.cpp n'utilisent pas le résultat — l'identifiant n'est lu nulle part pour sélectionner, afficher ou sérialiser un item. Le champ et son compteur n'ont aucun effet observable : on peut les retirer sans que rien change.
 
-Membre : NkRefItem::sourcePath
-Écrit dans : Applications/NkRef/src/NkRef/NkRefBoard.h:71
-Lu par : personne (aucune lecture dans l'affichage ni dans NkRefFile.h ; seulement les deux appels d'écriture à main.cpp:624 et 666)
-Verdict : défaut
-Preuve : le champ promet de retenir d'où vient l'image (le commentaire dit « vide = collée du presse-papiers »), mais l'outil ne réaffiche jamais ce chemin ni ne le réécrit à la sauvegarde : après un enregistrement, l'utilisateur perd la provenance de ses images et ne peut pas récupérer le fichier d'origine.
-
-Membre : NkAllocationInfo::timestamp
-Écrit dans : Kernel/Foundation/NKMemory/src/NKMemory/NkMemory.cpp:536
-Lu par : personne (seule la valeur est posée, et l'init à 0 de NkTracker.h:149)
+Membre : NkRefBoard::mNextId
+Écrit dans : Applications/NkRef/src/NkRef/NkRefBoard.h:67
+Lu par : personne (post-incrémenté à Board.h:67, jamais relu ailleurs que pour s'incrémenter lui-même)
 Verdict : inutile
-Preuve : la métadonnée est documentée « pour profiling avancé » mais ni le tracker, ni le profiler, ni le dump ne la consultent : elle coûte 8 octets par allocation sans rien rendre. Sa sœur threadId (ligne 537) est dans le même cas.
+Preuve : mNextId est déclaré à Board.h:368 et ne sert qu'à alimenter id (it.id = mNextId++). Comme id n'est jamais lu, mNextId est un compteur qui compte sans que personne ne serve de son compte : il ne produit aucun effet et n'est pas sérialisé.
 
-Ce que la lecture seule n'aurait pas montré : qu'une méthode se lise exactement comme une méthode vivante — AddItem écrit id et sourcePath avec des commentaires et un type parfaitement cohérents, et pourtant aucune ligne du dépôt ne lit ces champs. Seule une recherche du lecteur, et non de l'écrivain, l'a révélé ; à l'œil, le code a l'air normal, et c'est justement le piège du chapitre : le compilateur vérifie les signatures, pas les effets. La recherche montre aussi l'échelle du phénomène — les mêmes champs existent dans plusieurs classes (NkRefItem, NkAllocationInfo) et le grep sur tout le dépôt est ce qui distingue un membre réellement mort d'un membre qui semble l'être.
+Ce que la lecture seule n'aurait pas montré : ces trois membres se lisent exactement comme des membres vivants — un nom, un type, une écriture soignée, un commentaire. Rien dans le fichier ne signale qu'ils sont morts, et le compilateur ne dit rien. C'est la recherche du lecteur, à travers tout NkRef (git grep), qui le montre : il n'y a pas de ligne qui lit sourcePath, id ou mNextId pour en faire quelque chose. Sans cette recherche, on aurait cru à une fonctionnalité à moitié branchée ; elle montre qu'elle n'est branchée nulle part, et que le défaut (perdre le chemin source) est invisible à l'œil dans le code comme à l'écran.

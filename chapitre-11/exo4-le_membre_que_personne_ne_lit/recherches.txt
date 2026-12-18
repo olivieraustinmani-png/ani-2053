@@ -1,40 +1,28 @@
-commit : 987304dae
+﻿commit : 987304dae
 
-Les miroirs :
-La commande : git grep -n "GetFlipX" -- Kernel/
-Sortie :
-Kernel/Runtime/NKCanvas/src/NKCanvas/Renderer/Batch/NkBatchRenderer2D.cpp:479:			if (sprite.GetFlipX()) {
-Kernel/Runtime/NKCanvas/src/NKCanvas/Renderer/Resources/NkSprite.cpp:51:		bool NkSprite::GetFlipX() const {
-Kernel/Runtime/NKCanvas/src/NKCanvas/Renderer/Resources/NkSprite.h:82:				bool GetFlipX() const;
-Conclusion : la seule lecture de GetFlipX est NkBatchRenderer2D.cpp:479, dans le chemin de dessin. La correction est en place : SetFlipX pose le membre et le batch renderer le lit.
+Les miroirs : git grep -n "GetFlipX" -- Kernel/
+Kernel/Runtime/NKCanvas/src/NKCanvas/Renderer/Batch/NkBatchRenderer2D.cpp:479:        const bool mirrorX = sprite.GetFlipX();
+-> GetFlipX est RELU aujourd'hui par NkBatchRenderer2D.cpp:479 (le moteur lit le drapeau et retourne les UV). La correction a eu lieu : la promesse tient au commit cité. (git grep -n "GetFlipX" seul ne donne que cette ligne ; il n'y a plus aucun appelant mort.)
 
-Membre 1 : NkRefItem::id
-La commande : git grep -nE "(\.|->)id\b|sourcePath" -- Applications/NkRef/src/NkRef/
-Sortie :
-Applications/NkRef/src/NkRef/NkRefBoard.h:33:	struct NkRefItem {   (déclaration du struct)
-Applications/NkRef/src/NkRef/NkRefBoard.h:34:			uint32 id = 0;
-Applications/NkRef/src/NkRef/NkRefBoard.h:67:				it.id = mNextId++;                (écriture)
-Applications/NkRef/src/NkRef/NkRefBoard.h:73:				return it.id;                     (retour d'AddItem)
-Applications/NkRef/src/NkRef/main.cpp:624:		board.AddItem(world, w, h, NkString(path));   (retour ignoré)
-Applications/NkRef/src/NkRef/main.cpp:666:		board.AddItem(world, clip.width, clip.height, NkString());  (retour ignoré)
-Aucune autre ligne : ni main.cpp ni NkRefFile.h ne lisent ce champ ; le seul retour possible (ligne 73) n'est affecté à aucune variable.
+Membre 1 : NkRefItem::sourcePath
+Recherche : git grep -n "sourcePath" -- Applications/NkRef
+Applications/NkRef/src/NkRef/NkRefBoard.h:44:        NkString sourcePath; ///< vide = collée du presse-papiers (Étape 2 : octets embarqués)
+Applications/NkRef/src/NkRef/NkRefBoard.h:65:        uint32 AddItem(..., const NkString &sourcePath) {
+Applications/NkRef/src/NkRef/NkRefBoard.h:71:        it.sourcePath = sourcePath;
+-> écrit à NkRefBoard.h:71 ; aucune autre lecture nulle part dans NkRef, et le .nkref ne le sérialise pas.
 
-Membre 2 : NkRefItem::sourcePath
-La commande : git grep -n "sourcePath" -- Applications/NkRef/src/NkRef/
-Sortie :
-Applications/NkRef/src/NkRef/NkRefBoard.h:44:			NkString sourcePath; ///< vide = collée du presse-papiers (Étape 2 : octets embarqués)
-Applications/NkRef/src/NkRef/NkRefBoard.h:65:			uint32 AddItem(const NkVec2f &worldPos, uint32 texW, uint32 texH, const NkString &sourcePath) {
-Applications/NkRef/src/NkRef/NkRefBoard.h:71:				it.sourcePath = sourcePath;        (écriture)
-Applications/NkRef/src/NkRef/main.cpp:624:		board.AddItem(world, w, h, NkString(path));   (écriture du chemin)
-Applications/NkRef/src/NkRef/main.cpp:666:		board.AddItem(world, clip.width, clip.height, NkString());  (écriture vide)
-Aucune autre ligne : jamais relu à l'affichage, jamais relu à la sauvegarde (NkRefFile.h sérialise les octets et les dimensions, pas le chemin).
+Membre 2 : NkRefItem::id
+Recherche : git grep -n "\bid\b" -- Applications/NkRef
+Applications/NkRef/src/NkRef/NkRefBoard.h:34:        uint32 id = 0;
+Applications/NkRef/src/NkRef/NkRefBoard.h:67:        it.id = mNextId++;
+Applications/NkRef/src/NkRef/NkRefBoard.h:73:        return it.id;
+-> renvoyé par AddItem, mais qui utilise ce retour ? : git grep -n "AddItem(" -- Applications/NkRef
+Applications/NkRef/src/NkRef/main.cpp:623:        board.AddItem(...);   (retour ignoré)
+Applications/NkRef/src/NkRef/main.cpp:666:        board.AddItem(...);   (retour ignoré)
+-> personne n'utilise le résultat.
 
-Membre 3 : NkAllocationInfo::timestamp (et sa sœur threadId)
-La commande : git grep -nE "info\.(timestamp|threadId)|\.timestamp\b|\bthreadId\b" -- Kernel/Foundation/NKMemory/
-Sortie :
-Kernel/Foundation/NKMemory/src/NKMemory/NkTracker.h:137:				nk_uint64 timestamp;
-Kernel/Foundation/NKMemory/src/NKMemory/NkTracker.h:140:				nk_uint32 threadId;
-Kernel/Foundation/NKMemory/src/NKMemory/NkTracker.h:149:					  line(0), function(nullptr), name(nullptr), timestamp(0), threadId(0) {   (init 0)
-Kernel/Foundation/NKMemory/src/NKMemory/NkMemory.cpp:536:  (écriture info.timestamp)
-Kernel/Foundation/NKMemory/src/NKMemory/NkMemory.cpp:537:  (écriture info.threadId = 0)
-Aucune lecture : ces deux métadonnées documentées « pour profiling avancé » ne sont consultées nulle part (ni tracker, ni profiler, ni dump).
+Membre 3 : NkRefBoard::mNextId
+Recherche : git grep -n "mNextId" -- Applications/NkRef
+Applications/NkRef/src/NkRef/NkRefBoard.h:67:        it.id = mNextId++;
+Applications/NkRef/src/NkRef/NkRefBoard.h:368:        uint32 mNextId = 1;
+-> post-incrémenté à Board.h:67, jamais lu (ni pour un test, ni pour un rendu, ni sérialisé).

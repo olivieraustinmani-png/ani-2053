@@ -1,4 +1,4 @@
-﻿1 rien_a_annuler_au_depart OK
+1 rien_a_annuler_au_depart OK
 2 suppression_empilee OK
 3 annulation_la_ressuscite OK
 4 refaire_le_supprime OK

@@ -1,0 +1,12 @@
+﻿1 rien_a_annuler_au_depart OK
+2 suppression_empilee OK
+3 annulation_la_ressuscite OK
+4 refaire_le_supprime OK
+5 futur_apres_annulation OK
+6 action_nouvelle_efface_le_futur OK
+7 glisser_100_pas_une_annulation OK
+8 position_de_depart_rendue OK
+9 deux_gestes_deux_annulations OK
+10 pile_bornee_3 OK
+11 annuler_puis_refaire_etat_exact OK
+TOUS LES TESTS PASSENT

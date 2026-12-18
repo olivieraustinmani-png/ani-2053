@@ -1,0 +1,7 @@
+commit : 987304dae
+
+La conversion : le chargeur lit l'element <up_axis>. Pour un fichier annonce Z_UP, il transforme chaque sommet (x, y, z) en (x, z, -y) (le quart de tour qui met Z en haut). Pour un fichier annonce Y_UP, il laisse les sommets tels quels : (x, y, z). Deduit des nombres de resultats.txt : le triangle Z_UP (0,0,0) (1,0,0) (0,0,2) ressort en (0,0,0) (1,0,0) (0,2,-0), alors que le meme triangle en Y_UP ressort en (0,0,0) (1,0,0) (0,0,2). Le log du chargeur confirme : « OK 'zup.dae' ... (Z_UP->Y) ».
+
+Le symptome : sans conversion, un modele debout en Z montant est couche sur le flanc — sa hauteur (l'axe Z, l'axe vertical du fichier) reste dans le plan horizontal (l'axe Z du moteur, qui est la profondeur), et l'axe Y du moteur (la hauteur) montre le vide (ici y = 0 pour les trois sommets).
+
+Sans lire le fichier : sur une simple capture, le modele est couche a plat sur le plan du sol (il s'etend en profondeur au lieu de monter), son ombre et sa silhouette sont ecrasees, et la lumiere parait venue du cote : c'est le defaut reconnaissable d'un axe montant non converti. On le distingue d'une echelle fausse (les proportions restent justes, seule l'orientation change) et d'une triangulation (la forme est intacte, les faces sont bonnes).

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+  <asset>
+    <up_axis>Z_UP</up_axis>
+  </asset>
+  <library_geometries>
+    <geometry id="Triangle-mesh" name="Triangle">
+      <mesh>
+        <source id="Triangle-positions">
+          <float_array id="Triangle-positions-array" count="9">0 0 0  1 0 0  0 0 2</float_array>
+          <technique_common>
+            <accessor source="#Triangle-positions-array" count="3" stride="3">
+              <param name="X" type="float"/>
+              <param name="Y" type="float"/>
+              <param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="Triangle-vertices">
+          <input semantic="POSITION" source="#Triangle-positions"/>
+        </vertices>
+        <triangles material="Material" count="1">
+          <input semantic="VERTEX" source="#Triangle-vertices" offset="0"/>
+          <p>0 1 2</p>
+        </triangles>
+      </mesh>
+    </geometry>
+  </library_geometries>
+</COLLADA>

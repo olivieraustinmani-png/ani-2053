@@ -1,0 +1,19 @@
+Membre : NkRefItem::id
+Écrit dans : Applications/NkRef/src/NkRef/NkRefBoard.h:67
+Lu par : personne (le retour d'AddItem, ligne 73, n'est affecté à aucune variable ; appels ignorés à main.cpp:624 et 666)
+Verdict : inutile
+Preuve : l'identifiant est un compteur jamais consommé : aucune sélection, aucune recherche et aucune sauvegarde ne le relit. Le retirer ne change rien pour l'utilisateur.
+
+Membre : NkRefItem::sourcePath
+Écrit dans : Applications/NkRef/src/NkRef/NkRefBoard.h:71
+Lu par : personne (aucune lecture dans l'affichage ni dans NkRefFile.h ; seulement les deux appels d'écriture à main.cpp:624 et 666)
+Verdict : défaut
+Preuve : le champ promet de retenir d'où vient l'image (le commentaire dit « vide = collée du presse-papiers »), mais l'outil ne réaffiche jamais ce chemin ni ne le réécrit à la sauvegarde : après un enregistrement, l'utilisateur perd la provenance de ses images et ne peut pas récupérer le fichier d'origine.
+
+Membre : NkAllocationInfo::timestamp
+Écrit dans : Kernel/Foundation/NKMemory/src/NKMemory/NkMemory.cpp:536
+Lu par : personne (seule la valeur est posée, et l'init à 0 de NkTracker.h:149)
+Verdict : inutile
+Preuve : la métadonnée est documentée « pour profiling avancé » mais ni le tracker, ni le profiler, ni le dump ne la consultent : elle coûte 8 octets par allocation sans rien rendre. Sa sœur threadId (ligne 537) est dans le même cas.
+
+Ce que la lecture seule n'aurait pas montré : qu'une méthode se lise exactement comme une méthode vivante — AddItem écrit id et sourcePath avec des commentaires et un type parfaitement cohérents, et pourtant aucune ligne du dépôt ne lit ces champs. Seule une recherche du lecteur, et non de l'écrivain, l'a révélé ; à l'œil, le code a l'air normal, et c'est justement le piège du chapitre : le compilateur vérifie les signatures, pas les effets. La recherche montre aussi l'échelle du phénomène — les mêmes champs existent dans plusieurs classes (NkRefItem, NkAllocationInfo) et le grep sur tout le dépôt est ce qui distingue un membre réellement mort d'un membre qui semble l'être.

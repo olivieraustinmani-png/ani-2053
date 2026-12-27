@@ -31,3 +31,14 @@ Les 10 réponses données correspondent mot pour mot aux options de l'énoncé. 
 
 ## Prochaine étape
 Sprint suivant (chapitres 20-21 traités : ch.15 fai t). Tout est poussé.
+
+### chapitre-16 (sprint 16 : Donner un visage au script visuel) — COMPLET (10/10) ✅ (commit da3814f)
+- Programmes C++ (compilés -Wall, sortie identique aux exemples + cas vides) :
+  exo1 la_mesure_du_terrain, exo2 les_trois_couches, exo5 la_liaison_impossible,
+  exo6 le_dossier, exo8 la_demi_page_des_manques, exo9 la_machine_vierge, exo10 les_notes_de_la_seance.
+- Rendus sur le vrai dépôt (commit 987304dae) :
+  - exo3 le_consommateur_absent -> recherche.txt (4 inclusions hors NKGraph, 3 de code, 2 bancs qui emploient BuildPlan, 0 appel hors bancs, verdict SANS_CONSOMMATEUR).
+  - exo4 le_plus_petit_graphe_qui_s_execute -> petit_graphe.cpp + resultats.txt + reponse.txt (graphe NKGraph evenement+addition+afficher : par le graphe 5 = noeud seul 5 apres AllowConversion(reel, texte) ; erreur muette : TypeMismatch NkNodeGraph.inl:579).
+  - exo7 les_dix_lignes -> LISEZMOI.txt (titre + 10 lignes) + lecture.txt.
+- QCM : réponses données dans le chat.
+- Note : le fichier ennonce.md a été retiré du dossier (non à rendre).

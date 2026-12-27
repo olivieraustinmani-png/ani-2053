@@ -1,0 +1,9 @@
+commit : 987304dae
+
+Ou cela s'arrete : NULLE_PART (apres correction ; avant la correction, l'echec etait une erreur muette : Connect refuse un lien reel -> texte)
+
+La ligne : Kernel/Runtime/NKGraph/src/NKGraph/NkNodeGraph.inl:579 — `if (!Accepts(out.type, in.type)) return NkLinkError::TypeMismatch;` dans NkNodeGraph::Connect. Le coeur ne convertit jamais de lui-meme : un type n'accepte que le meme type, sauf si AllowConversion(a, b) a ete declare (NkNodeGraph.h:461). Mon programme reliait resultat (reel) a texte (texte) sans conversion autorisee : le lien etait refuse (type-mismatch), je lisais le code de retour mais le programme continuait, et l'affichage lisait 0.
+
+Le temoin : par le graphe : 5 ; le noeud seul : 5 ; apres correction : par le graphe : 5 (apres AllowConversion(reel, texte) et relecture des codes de retour : liens ok ok ; plan ok ; etapes : 3). Les deux nombres egaux montrent que le graphe s'execute de bout en bout : les trois etapes (evenement, addition, affichage) sont enchainees et la valeur 2 + 3 arrive jusqu'a l'affichage.
+
+Ce que le projet devra faire : avant de dessiner une seule boite, l'editeur devra des le debut montrer le code de retour de chaque lien (empêcher a l'edition un lien reel -> texte tant qu'aucune conversion n'est declaree, comme la politique EMPECHER de l'exo 5), car un code de retour que personne ne lit est une erreur muette qui fait perdre la valeur sans un mot.

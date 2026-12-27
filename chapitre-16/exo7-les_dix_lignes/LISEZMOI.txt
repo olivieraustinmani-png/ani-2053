@@ -1,0 +1,11 @@
+Atelier de nœuds : un outil pour relier des étapes et voir le résultat.
+1. Double-cliquez sur l'icône de l'atelier pour l'ouvrir.
+2. Cliquez sur une boîte dans la liste de gauche pour la poser au centre.
+3. Glissez d'un point de droite à un point de gauche pour relier deux boîtes.
+4. Appuyez sur Entrée pour voir le résultat de la boîte choisie.
+5. Cliquez sur une boîte puis appuyez sur Supprimer pour l'enlever.
+6. Appuyez sur Ctrl+Z pour revenir en arrière autant de fois que vous voulez.
+7. Glissez le fond pour déplacer la vue, et la molette pour zoomer.
+8. Cliquez sur Enregistrer, puis choisissez où poser le fichier.
+9. Double-cliquez sur votre fichier pour le rouvrir plus tard.
+10. Cliquez sur l'aide en haut à droite pour le reste.

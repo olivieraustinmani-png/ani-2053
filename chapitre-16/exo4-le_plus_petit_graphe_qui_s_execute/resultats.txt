@@ -1,0 +1,3 @@
+liens : ok ok ; plan : ok ; etapes : 3
+par le graphe : 5
+le noeud seul : 5

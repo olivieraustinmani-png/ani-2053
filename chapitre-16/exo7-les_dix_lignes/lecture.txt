@@ -1,0 +1,8 @@
+Le lecteur : une illustratrice indépendante, sans expérience de la programmation.
+Lignes comprises : 7/10
+Lignes relues : 3 6 8
+Mes recritures :
+3. Gardez le bouton de la souris appuyé sur le rond de droite d'une boîte, puis allez jusqu'au rond de gauche d'une autre boîte et relâchez.
+6. Appuyez sur Ctrl+Z pour défaire votre dernière action. Faites-le plusieurs fois pour revenir plus loin.
+8. Cliquez sur Enregistrer, puis sur le dossier où vous voulez votre fichier et donnez-lui un nom.
+Ce que je change dans l'outil : le point de liaison devient un rond qui grandit quand on s'en approche, avec une petite flèche qui montre le sens ; le bouton Enregistrer ouvre d'abord la fenêtre de choix du dossier (elle est aujourd'hui cachée derrière le bouton) ; et la ligne 3 rappelle par une info-bulle le geste à faire au premier survol.

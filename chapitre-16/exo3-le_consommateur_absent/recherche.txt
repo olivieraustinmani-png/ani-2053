@@ -1,0 +1,15 @@
+commit : 987304dae
+La commande des inclusions : git grep -n "NkGraphDocument.h" -- . | grep -v "^Kernel/Runtime/NKGraph/"
+Hors du dossier : 4
+Dont du code : 3
+Ceux qui l'emploient : 2
+Détail :
+  - Applications/NKEditMeshHarness/src/main.cpp:39 — code, banc d'essai (son en-tête dit « harnais de non-régression de NkEditMesh », pas un produit). Il emploie le plan : 9 appels à doc.BuildPlan(...) (lignes 2156, 2207, 2238, 2250, 2260, 2282, 2330, 2331, 2395). Il prend aussi NkNodeGraph, NkEvalPlan, NkEditMesh, NkMeshRetopo, NkMeshDecimate, NkMeshAnalysis, NkPLYLoader, NkSTLLoader, NkDAELoader, NkUSDALoader, NkGizmo, NkEditorKit.
+  - Applications/NkMatGraphCheck/src/main.cpp:206 — code, banc d'essai (son en-tête dit « application console », « AUCUN GPU, AUCUNE FENETRE »). Il emploie le plan : 3 appels à BuildPlan (lignes 6368, 6417, 6719). Il prend aussi NkEvalPlan, NkSLCompiler, NKRenderer.
+  - Kernel/Runtime/NKRenderer/src/NKRenderer/Materials/Graph/NkMatGraphTypes.h:42 — code, bibliothèque (couche 3 « matériaux » de NKRenderer). Il inclut l'en-tête pour la grammaire des groupes et non pour le plan : il ne cite ni NkEvalPlan ni BuildPlan (une seule autre mention, ligne 1796, en commentaire). Il n'emploie donc PAS le plan.
+  - Engine/Noge/ROADMAP.md:1761 — documentation (page de route), pas une inclusion : mention texte dans un tableau.
+La commande de la definition : git grep -n "BuildPlan" -- "*.cpp" "*.h" "*.inl"
+La definition : Kernel/Runtime/NKGraph/src/NKGraph/NkGraphDocument.inl:380 (inline NkPlanError NkGraphDocument::BuildPlan(NkEvalPlan &out) const) — déclaration en NkGraphDocument.h:122
+Appels hors des bancs : 0
+Détail des mentions de BuildPlan : 9 dans Applications/NKEditMeshHarness/src/main.cpp (banc), 3 appels dans Applications/NkMatGraphCheck/src/main.cpp (banc, + 2 commentaires), 1 dans Kernel/Runtime/NKGraph/tests/mesure_groupes.cpp (banc), et des commentaires/pages (NkGraphDocument.h:26 et 122, NkGraphDocument.inl:380, NkGraphGroup.inl:103, CATALOGUE_NOEUDS.md, ROADMAP.md, SPECIFICATION_VISUELLE.md, mesure_groupes.sortie.txt). Aucun appel dans un produit.
+Mon verdict : SANS_CONSOMMATEUR — aucun fichier de produit n'inclut NkGraphDocument.h pour employer le plan : les deux seuls fichiers de code qui emploient BuildPlan sont des bancs d'essai (NKEditMeshHarness, NkMatGraphCheck), l'en-tête de bibliothèque NkMatGraphTypes.h n'en prend que la grammaire des groupes (sans BuildPlan ni NkEvalPlan), et le dernier fichier est une page de route. Le système existe et se prouve ; aucun produit ne s'en sert.

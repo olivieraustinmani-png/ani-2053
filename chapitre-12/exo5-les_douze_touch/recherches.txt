@@ -1,0 +1,60 @@
+commit : 987304dae
+
+Les appels :
+git grep -n -E board-mutators -- Applications/NkRef/src/NkRef/main.cpp
+Applications/NkRef/src/NkRef/main.cpp:624:		board.AddItem(world, w, h, NkString(path));
+Applications/NkRef/src/NkRef/main.cpp:666:		board.AddItem(world, clip.width, clip.height, NkString());
+Applications/NkRef/src/NkRef/main.cpp:693:		board.MoveSelected({dx / view.zoom, dy / view.zoom});
+Applications/NkRef/src/NkRef/main.cpp:698:		board.RemoveSelected(removed);
+Applications/NkRef/src/NkRef/main.cpp:731:		const int32 other = board.RaiseActive(up);
+Applications/NkRef/src/NkRef/main.cpp:1100:					board.BeginStroke(penR, penG, penB, penWidthPx / view.zoom, w);
+Applications/NkRef/src/NkRef/main.cpp:1117:								grabScale = it.scale;
+Applications/NkRef/src/NkRef/main.cpp:1130:								grabRotDeg = it.rotationDeg;
+Applications/NkRef/src/NkRef/main.cpp:1195:						board.AppendStrokePoint(view.PixelToWorld({px, py}, vp), 2.0f / view.zoom);
+Applications/NkRef/src/NkRef/main.cpp:1214:							it.scale = s;
+Applications/NkRef/src/NkRef/main.cpp:1229:							it.rotationDeg = rot;
+Applications/NkRef/src/NkRef/main.cpp:1243:					board.MirrorSelected(true);
+Applications/NkRef/src/NkRef/main.cpp:1246:					board.MirrorSelected(false);
+Applications/NkRef/src/NkRef/main.cpp:1271:					board.Pack(16.0f);
+Applications/NkRef/src/NkRef/main.cpp:1332:			board.Pack(16.0f);
+Applications/NkRef/src/NkRef/main.cpp:1396:					board.Pack(16.0f);
+Applications/NkRef/src/NkRef/main.cpp:1430:					board.UndoStroke();
+Applications/NkRef/src/NkRef/main.cpp:1434:					board.ClearStrokes();
+Applications/NkRef/src/NkRef/main.cpp:1441:					if (nkgui::SliderFloat(gui, "Opacite", it.opacity, 0.05f, 1.0f))
+Applications/NkRef/src/NkRef/main.cpp:1443:					if (nkgui::Checkbox(gui, "Miroir X (X)", it.mirrorX))
+Applications/NkRef/src/NkRef/main.cpp:1445:					if (nkgui::Checkbox(gui, "Miroir Y (Y)", it.mirrorY))
+Applications/NkRef/src/NkRef/main.cpp:1580:					board.Pack(16.0f);
+Applications/NkRef/src/NkRef/main.cpp:1648:					if (nkgui::SliderFloat(gui, "Opacite", it.opacity, 0.05f, 1.0f))
+Applications/NkRef/src/NkRef/main.cpp:1650:					if (nkgui::Checkbox(gui, "Miroir X (X)", it.mirrorX))
+Applications/NkRef/src/NkRef/main.cpp:1652:					if (nkgui::Checkbox(gui, "Miroir Y (Y)", it.mirrorY))
+Applications/NkRef/src/NkRef/main.cpp:1731:			sp.SetRotation(math::NkAngle(it.rotationDeg)); // NkAngle : l'unite est dans le type
+Applications/NkRef/src/NkRef/main.cpp:1732:			sp.SetScale({it.scale * view.zoom, it.scale * view.zoom});
+Applications/NkRef/src/NkRef/main.cpp:1733:			sp.SetFlipX(it.mirrorX);
+Applications/NkRef/src/NkRef/main.cpp:1734:			sp.SetFlipY(it.mirrorY);
+Applications/NkRef/src/NkRef/main.cpp:1736:			sp.SetColor(NkColor2D{255, 255, 255, (uint8)(it.opacity * 255.0f + 0.5f)});
+
+Ce que le fichier garde :
+git grep -n NkRefSerialize -- Applications/NkRef/src/NkRef/main.cpp
+Applications/NkRef/src/NkRef/main.cpp:897:		nkref::NkRefSerialize(out, board, imgs.Data(), view, darkTheme, showGrid);
+
+L etoile :
+git grep -n boardDirty -- Applications/NkRef/src/NkRef/main.cpp
+Applications/NkRef/src/NkRef/main.cpp:627:		boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:669:		boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:706:			boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:739:			boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1173:					boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1244:					boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1247:					boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1272:					boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1333:			boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1397:					boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1431:					boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1435:					boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1442:						boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1444:						boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1446:						boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1581:					boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1649:						boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1651:						boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1653:						boardDirty = true;

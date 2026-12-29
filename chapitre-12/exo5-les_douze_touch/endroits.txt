@@ -1,0 +1,27 @@
+main.cpp:624 ajout ETOILE
+main.cpp:666 collage ETOILE
+main.cpp:693 déplacement ETOILE
+main.cpp:698 suppression ETOILE
+main.cpp:731 profondeur ETOILE
+main.cpp:1100 trait ETOILE
+main.cpp:1195 trait ETOILE
+main.cpp:1214 échelle ETOILE
+main.cpp:1229 rotation ETOILE
+main.cpp:1243 miroir ETOILE
+main.cpp:1246 miroir ETOILE
+main.cpp:1271 rangement ETOILE
+main.cpp:1332 rangement ETOILE
+main.cpp:1396 rangement ETOILE
+main.cpp:1430 annulation_trait ETOILE
+main.cpp:1434 effacement ETOILE
+main.cpp:1441 opacité ETOILE
+main.cpp:1443 miroir ETOILE
+main.cpp:1445 miroir ETOILE
+main.cpp:1648 opacité ETOILE
+main.cpp:1650 miroir ETOILE
+main.cpp:1652 miroir ETOILE
+main.cpp:1268 grille SANS_ETOILE
+
+Le treizième : main.cpp:1268 grille enregistrée sans étoile au titre. La case du panneau peut aussi changer showGrid.
+Comment je l'ai trouvé : NkRefSerialize enregistre showGrid. J'ai suivi ses écritures directes dans main.cpp, au raccourci G et dans le panneau Réglages.
+Ce que l'étoile change au branchement : appeler Touch avant chaque changement enregistré, avec un seul geste partagé pour les glissements d'échelle, rotation et opacité. Le signal manque au raccourci de grille. Les images gardées dans imgs.Data() sont aussi sérialisées, tandis que les octets des textures ne font pas partie du modèle de planche.

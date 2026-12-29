@@ -1,0 +1,3 @@
+Le dixième test : après une sauvegarde déclenchée à 60 secondes, une nouvelle modification ne doit pas provoquer une sauvegarde pendant les 59 secondes suivantes. Elle doit se déclencher à la 60e.
+Il passait du premier coup : oui
+La décision : conserver le code. Le délai repart de la sauvegarde précédente. Ce test vérifie qu'une modification suivante attend son intervalle.

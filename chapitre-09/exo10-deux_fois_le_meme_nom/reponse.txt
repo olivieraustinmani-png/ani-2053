@@ -1,0 +1,3 @@
+Le premier mérite-t-il le nom : dans NKThreading, NkEvent est un signal de synchronisation avec attente et remise à zéro. NkThreadEvent rendrait son rôle explicite.
+Le second mérite-t-il le nom : dans NKEvent, NkEvent est la base polymorphe des événements d'entrée. Le nom générique convient à sa catégorie.
+Le renommage le moins cher : une recherche des chemins d'en-têtes et des qualifications trouve 6 fichiers et 34 lignes pour NKThreading, contre 50 fichiers et 109 lignes pour NKEvent. Renommer le premier est donc le choix le moins coûteux selon ces occurrences. La recherche textuelle inclut les commentaires et ne résout pas les alias ; une compilation resterait nécessaire pour un décompte exhaustif.

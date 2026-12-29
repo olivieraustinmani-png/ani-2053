@@ -1,0 +1,3 @@
+La promesse la plus forte : PixelToWorld et WorldToPixel prennent deux références constantes et ne modifient pas la vue. Leurs corps calculent un résultat à partir du centre et du zoom.
+Le message du compilateur : error: 'this' argument to member function 'PanByPixels' has type 'const nkref::NkRefView', but function is not marked const. Le test sans cet appel compile et termine avec le code 0.
+Une promesse que la signature ne dit pas : les conversions supposent que zoom est non nul. Les bornes appliquées par ZoomAtPixel protègent cette opération lorsque la vue est modifiée par cette méthode.

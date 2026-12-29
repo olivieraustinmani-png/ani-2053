@@ -1,0 +1,2 @@
+nom : NkEvent, fichier : Kernel/System/NKThreading/src/NKThreading/Synchronization/NkEvent.h, ligne : 79
+nom : NkEvent, fichier : Kernel/Runtime/NKEvent/src/NKEvent/NkEvent.h, ligne : 426

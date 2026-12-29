@@ -1,0 +1,11 @@
+1. sans modification OK
+2. avant intervalle OK
+3. a intervalle OK
+4. apres sauvegarde OK
+5. apres attente OK
+6. annulation attente OK
+7. chemin distinct OK
+8. chemin prefixe OK
+9. sans nom OK
+10. nouveau delai apres sauvegarde OK
+TOUS LES TESTS PASSENT

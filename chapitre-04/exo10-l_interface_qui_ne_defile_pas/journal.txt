@@ -1,0 +1,9 @@
+Valeurs géométriques prévues par le programme (centre_x = 400 + 200*t ; elles ne proviennent pas d'une capture d'écran).
+
+reset : oui, centre_x : 600, barre_x : 0
+reset : oui, centre_x : 800, barre_x : 0
+reset : oui, centre_x : 1000, barre_x : 0
+
+reset : non, centre_x : 600, barre_x : -200
+reset : non, centre_x : 800, barre_x : -400
+reset : non, centre_x : 1000, barre_x : -600

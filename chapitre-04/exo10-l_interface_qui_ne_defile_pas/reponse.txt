@@ -1,0 +1,7 @@
+Ce que fait la barre sans ResetView : elle est transformée par la vue du monde et glisse vers la gauche, jusqu’à sortir de la fenêtre.
+
+Pourquoi : SetView modifie l’état courant du renderer. Les dessins suivants, dont la barre, sont interprétés dans les coordonnées du monde. ResetView remet la vue par défaut avant le dessin de l’interface.
+
+Où placer l’appel : après le dessin du monde, immédiatement avant la barre et les autres éléments d’interface en coordonnées écran.
+
+Les valeurs du journal sont calculées à partir du déplacement défini dans le programme; elles ne sont pas des mesures observées. Les captures `avec.png` et `sans.png` restent à produire après lancement.
